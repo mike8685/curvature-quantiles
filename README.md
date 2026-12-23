@@ -67,6 +67,8 @@ Verified by this code:
 Exploratory (after the frozen test, not pre-registered; `experiments/exploratory_cost.py`):
 - On six smooth synthetic families with 10,000+ points and a budget of N/10, compiled CQ is about 2 to 3 times faster than compiled RDP, with about half the error where measured. Not shown on real data.
 
+- On 240 simulated trajectories (orbits, flybys, three-body, drag, charged particle, Lorenz, Van der Pol) stored in double precision at 20,000 steps, CQ had about half the error of RDP and a fifth of the error of keeping every n-th step, once there were enough points to resolve the bends. **Rounding matters:** with six stored digits at that density CQ was 2.3 times *worse* than RDP. The error is that of the path only, not of position at a given time. `experiments/trajectories.py`
+
 Not supported:
 - Under measurement noise, smoothed RDP beats quantile resampling in every case tested.
 - Speed as a general selling point. In C, CQ and RDP take similar time on real curves, and on maps and GPS tracks RDP reaches CQ's error with fewer points and less time.
