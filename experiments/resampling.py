@@ -230,11 +230,15 @@ def e7_tables(df):
     ratio = piv[MAIN] / piv[RDP]
     n_pairs = len(ratio)
     gm = float(np.exp(np.log(ratio).mean()))
+    # The five budgets of one family are not independent, so inference is on families:
+    # one score per family (mean log ratio over K), bootstrap and Wilcoxon over families.
     rng = np.random.default_rng(0)
-    lr = np.log(ratio.values)
-    boots = [np.exp(rng.choice(lr, lr.size).mean()) for _ in range(10000)]
+    fam = np.log(ratio).groupby(level="family").mean().values
+    boots = np.exp(fam[rng.integers(0, len(fam), size=(20000, len(fam)))].mean(1))
     lo, hi = np.percentile(boots, [2.5, 97.5])
-    w = wilcoxon(piv[MAIN].values, piv[RDP].values, method="exact")
+    w = wilcoxon(fam, method="exact")
+    macro("benchFamWins", int((fam < 0).sum()))
+    macro("benchFamLosses", int((fam > 0).sum()))
     wins = int((ratio < 1).sum()); losses = int((ratio > 1).sum())
     macro("benchN", N_BENCH)
     macro("benchPairs", n_pairs)
@@ -243,7 +247,7 @@ def e7_tables(df):
     macro("benchGMReduction", 100 * (1 - gm), ".0f")
     macro("benchCILo", lo, ".3f")
     macro("benchCIHi", hi, ".3f")
-    macro("benchWilcoxonP", sci(w.pvalue))
+    macro("benchWilcoxonP", w.pvalue, ".3f")
     macro("benchWilcoxonW", w.statistic, ".0f")
     macro("benchWins", wins)
     macro("benchLosses", losses)

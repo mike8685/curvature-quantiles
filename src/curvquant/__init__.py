@@ -21,4 +21,4 @@ from .resample import (
     vw_fixed_k,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

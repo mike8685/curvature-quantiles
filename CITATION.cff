@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Wish
     given-names: Michael J.
-version: 0.1.0
-date-released: 2026-10-19
+version: 0.1.1
+date-released: 2026-12-23
 license: MIT
 repository-code: "https://github.com/mike8685/curvature-quantiles"
 keywords:
