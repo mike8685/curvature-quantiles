@@ -180,7 +180,8 @@ random sample is drawn **before** any method runs: the curves with the smallest
 3. **Dev phase (per dataset):** `python -m realbench dev DATASET` runs every
    method across the smoothing grid on dev and picks c per method. Dev results
    may be inspected freely and used to find bugs. They are never evidence. Any
-   dev result seen before the freeze is disclosed in Section 8.
+   dev result seen before the freeze is disclosed in Section 8 or, from the last
+   v1.2 entry on, in the committed `results/realbench/report_dev.md`.
 4. **Freeze:** `python -m realbench freeze DATASET` records SHA-256 hashes of
    this file, `config.py`, all harness and `curvquant` source, the package
    versions, the dev rows and tuned c values, and every raw data file. It
@@ -499,3 +500,15 @@ where RDP is exact and CQ is not. On the 385 in-regime pairs that neither method
 exactly, CQ won 59% of pairs but the cluster-level GMR is 1.04 [0.92, 1.20], so no
 advantage is shown there either (post hoc, descriptive). H4 and the method are
 **not** being changed in response.
+
+**Pen strokes: Quick Draw stays (2026-12-23).** The pending amendment to make
+`omniglot` confirmatory in place of `quickdraw_raw` is withdrawn. Quick Draw and its
+ten hash-chosen categories were named before any pen data was seen. Omniglot has
+already been run on dev, so promoting it now would mean choosing a dataset after
+seeing a result. Omniglot stays exploratory. If Quick Draw is never run, it is
+reported as not run and stays in the multiplicity count.
+
+**Where later dev results are recorded.** This file is part of the frozen code hash,
+so adding dev results here would invalidate the runs being described. From this
+point, dev results are disclosed in `results/realbench/report_dev.md`, committed
+before any freeze.
