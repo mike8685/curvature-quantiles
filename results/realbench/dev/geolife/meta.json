@@ -115,14 +115,15 @@
     "rdp": 0,
     "vw": 0
   },
-  "code_hash": "61c9d02c555765b4f2f30eec12979ee516381189d3875d022bc90699ed4cfb5f",
+  "code_hash": "3e5715fa89305d8be921061c0c9e0ee9aa20ddb2b22550393130834c1fcd9a52",
   "versions": {
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "pandas": "3.0.5",
     "shapely": "2.2.0",
     "gpxpy": "1.6.2",
-    "ezdxf": "1.4.5"
+    "ezdxf": "1.4.5",
+    "fontTools": "4.67.0"
   },
-  "seconds": 345.8
+  "seconds": 561.7
 }

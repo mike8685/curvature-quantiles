@@ -47,7 +47,7 @@ Mean point shortfall below K: {'cq_snapped@c0': 22.851666666666667}
 
 Share of cq runs (c = 0) where corner pinning switched off (no corner, or more than K-2): 23.8%
 
-Median runtime ms (Python, indicative): cq@c0 0.84, cq@c1 0.76, cq@c2 0.62, cq@c4 0.59, cq@c8 0.58, cq@c16 0.55, cq_p1@c0 0.45, cq_snapped@c0 0.93, cq_unpinned@c0 0.56, rdp@c0 1.34, rdp@c1 1.32, rdp@c2 1.38, rdp@c4 1.42, rdp@c8 1.46, rdp@c16 1.46, uniform@c0 0.19, vw@c0 9.45, vw@c1 9.68, vw@c2 9.69, vw@c4 9.74, vw@c8 9.67, vw@c16 9.70
+Median runtime ms (Python, indicative): cq@c0 0.92, cq@c1 0.84, cq@c2 0.65, cq@c4 0.63, cq@c8 0.62, cq@c16 0.61, cq_p1@c0 0.48, cq_snapped@c0 1.00, cq_unpinned@c0 0.61, rdp@c0 1.50, rdp@c1 1.51, rdp@c2 1.51, rdp@c4 1.59, rdp@c8 1.60, rdp@c16 1.58, uniform@c0 0.20, vw@c0 11.67, vw@c1 12.01, vw@c2 12.04, vw@c4 12.04, vw@c8 12.03, vw@c16 11.90
 
 ## geolife (exploratory)
 
@@ -101,7 +101,7 @@ Mean point shortfall below K: {'cq_snapped@c0': 3.4936479128856623}
 
 Share of cq runs (c = 0) where corner pinning switched off (no corner, or more than K-2): 83.3%
 
-Median runtime ms (Python, indicative): cq@c0 0.44, cq@c1 0.54, cq@c2 0.55, cq@c4 0.52, cq@c8 0.51, cq@c16 0.46, cq_p1@c0 0.29, cq_snapped@c0 0.49, cq_unpinned@c0 0.37, oracle@c0 114.30, rdp@c0 0.72, rdp@c1 0.71, rdp@c2 0.73, rdp@c4 0.71, rdp@c8 0.70, rdp@c16 0.73, uniform@c0 0.11, vw@c0 4.42, vw@c1 4.35, vw@c2 4.39, vw@c4 4.50, vw@c8 4.40, vw@c16 4.33
+Median runtime ms (Python, indicative): cq@c0 0.64, cq@c1 0.79, cq@c2 0.78, cq@c4 0.77, cq@c8 0.74, cq@c16 0.68, cq_p1@c0 0.44, cq_snapped@c0 0.70, cq_unpinned@c0 0.54, oracle@c0 149.21, rdp@c0 0.96, rdp@c1 0.98, rdp@c2 0.94, rdp@c4 0.99, rdp@c8 0.94, rdp@c16 0.98, uniform@c0 0.19, vw@c0 6.85, vw@c1 6.63, vw@c2 6.94, vw@c4 6.79, vw@c8 6.72, vw@c16 6.52
 
 ## ne_coastline (exploratory)
 
@@ -155,7 +155,7 @@ Mean point shortfall below K: none
 
 Share of cq runs (c = 0) where corner pinning switched off (no corner, or more than K-2): 97.6%
 
-Median runtime ms (Python, indicative): cq@c0 0.36, cq@c1 0.34, cq@c2 0.44, cq@c4 0.44, cq@c8 0.36, cq@c16 0.35, cq_p1@c0 0.27, cq_snapped@c0 0.40, cq_unpinned@c0 0.34, oracle@c0 9.01, rdp@c0 0.28, rdp@c1 0.29, rdp@c2 0.27, rdp@c4 0.26, rdp@c8 0.28, rdp@c16 0.27, uniform@c0 0.10, vw@c0 0.82, vw@c1 0.80, vw@c2 0.79, vw@c4 0.79, vw@c8 0.75, vw@c16 0.79
+Median runtime ms (Python, indicative): cq@c0 0.49, cq@c1 0.47, cq@c2 0.58, cq@c4 0.57, cq@c8 0.49, cq@c16 0.45, cq_p1@c0 0.37, cq_snapped@c0 0.55, cq_unpinned@c0 0.45, oracle@c0 8.40, rdp@c0 0.30, rdp@c1 0.31, rdp@c2 0.31, rdp@c4 0.31, rdp@c8 0.31, rdp@c16 0.30, uniform@c0 0.15, vw@c0 0.94, vw@c1 1.00, vw@c2 0.97, vw@c4 0.97, vw@c8 0.98, vw@c16 0.99
 
 ## ne_rivers (exploratory)
 
@@ -209,7 +209,7 @@ Mean point shortfall below K: none
 
 Share of cq runs (c = 0) where corner pinning switched off (no corner, or more than K-2): 83.0%
 
-Median runtime ms (Python, indicative): cq@c0 0.37, cq@c1 0.39, cq@c2 0.49, cq@c4 0.34, cq@c8 0.31, cq@c16 0.32, cq_p1@c0 0.26, cq_snapped@c0 0.40, cq_unpinned@c0 0.32, oracle@c0 48.73, rdp@c0 0.32, rdp@c1 0.33, rdp@c2 0.34, rdp@c4 0.33, rdp@c8 0.32, rdp@c16 0.32, uniform@c0 0.10, vw@c0 1.51, vw@c1 1.53, vw@c2 1.53, vw@c4 1.55, vw@c8 1.54, vw@c16 1.55
+Median runtime ms (Python, indicative): cq@c0 0.49, cq@c1 0.52, cq@c2 0.60, cq@c4 0.45, cq@c8 0.41, cq@c16 0.41, cq_p1@c0 0.34, cq_snapped@c0 0.54, cq_unpinned@c0 0.43, oracle@c0 50.07, rdp@c0 0.36, rdp@c1 0.37, rdp@c2 0.36, rdp@c4 0.37, rdp@c8 0.35, rdp@c16 0.36, uniform@c0 0.15, vw@c0 1.75, vw@c1 1.75, vw@c2 1.77, vw@c4 1.74, vw@c8 1.76, vw@c16 1.77
 
 ## ne_roads (exploratory)
 
@@ -263,7 +263,7 @@ Mean point shortfall below K: {'cq_snapped@c0': 0.003367003367003367}
 
 Share of cq runs (c = 0) where corner pinning switched off (no corner, or more than K-2): 71.7%
 
-Median runtime ms (Python, indicative): cq@c0 0.33, cq@c1 0.34, cq@c2 0.29, cq@c4 0.28, cq@c8 0.28, cq@c16 0.28, cq_p1@c0 0.24, cq_snapped@c0 0.37, cq_unpinned@c0 0.29, oracle@c0 4.77, rdp@c0 0.22, rdp@c1 0.22, rdp@c2 0.22, rdp@c4 0.23, rdp@c8 0.23, rdp@c16 0.22, uniform@c0 0.09, vw@c0 0.49, vw@c1 0.48, vw@c2 0.48, vw@c4 0.47, vw@c8 0.47, vw@c16 0.46
+Median runtime ms (Python, indicative): cq@c0 0.46, cq@c1 0.45, cq@c2 0.39, cq@c4 0.38, cq@c8 0.38, cq@c16 0.37, cq_p1@c0 0.33, cq_snapped@c0 0.51, cq_unpinned@c0 0.41, oracle@c0 4.73, rdp@c0 0.24, rdp@c1 0.26, rdp@c2 0.26, rdp@c4 0.25, rdp@c8 0.26, rdp@c16 0.24, uniform@c0 0.14, vw@c0 0.60, vw@c1 0.57, vw@c2 0.59, vw@c4 0.60, vw@c8 0.58, vw@c16 0.57
 
 ## omniglot (exploratory)
 
@@ -317,4 +317,4 @@ Mean point shortfall below K: {'cq_snapped@c0': 0.3289817232375979}
 
 Share of cq runs (c = 0) where corner pinning switched off (no corner, or more than K-2): 91.4%
 
-Median runtime ms (Python, indicative): cq@c0 0.41, cq@c1 0.54, cq@c2 0.43, cq@c4 0.40, cq@c8 0.39, cq@c16 0.37, cq_p1@c0 0.31, cq_snapped@c0 0.45, cq_unpinned@c0 0.35, oracle@c0 15.99, rdp@c0 0.30, rdp@c1 0.32, rdp@c2 0.34, rdp@c4 0.32, rdp@c8 0.34, rdp@c16 0.34, uniform@c0 0.12, vw@c0 1.08, vw@c1 1.06, vw@c2 1.08, vw@c4 1.04, vw@c8 1.10, vw@c16 1.08
+Median runtime ms (Python, indicative): cq@c0 0.49, cq@c1 0.59, cq@c2 0.47, cq@c4 0.44, cq@c8 0.43, cq@c16 0.42, cq_p1@c0 0.36, cq_snapped@c0 0.54, cq_unpinned@c0 0.44, oracle@c0 13.30, rdp@c0 0.28, rdp@c1 0.31, rdp@c2 0.30, rdp@c4 0.31, rdp@c8 0.30, rdp@c16 0.31, uniform@c0 0.15, vw@c0 1.07, vw@c1 1.06, vw@c2 1.08, vw@c4 1.03, vw@c8 1.04, vw@c16 1.04

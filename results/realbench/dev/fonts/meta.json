@@ -118,7 +118,7 @@
     "rdp": 0,
     "vw": 0
   },
-  "code_hash": "1c275338578a4a72ac3453f46025245a0d65319cf2ef1c3d75a4b8134de5188c",
+  "code_hash": "3e5715fa89305d8be921061c0c9e0ee9aa20ddb2b22550393130834c1fcd9a52",
   "versions": {
     "numpy": "2.5.3",
     "scipy": "1.18.1",
@@ -128,5 +128,5 @@
     "ezdxf": "1.4.5",
     "fontTools": "4.67.0"
   },
-  "seconds": 308.1
+  "seconds": 360.8
 }
