@@ -1,0 +1,70 @@
+{
+  "dataset": "ne_rivers",
+  "split": "test",
+  "run_id": "run-20261223T142816Z",
+  "n_curves": 400,
+  "load_stats": {
+    "raw_curves": 2442,
+    "too_short": 1034,
+    "duplicates": 0,
+    "eligible": {
+      "dev": 441,
+      "test": 967
+    },
+    "clusters": {
+      "dev": 49,
+      "test": 132
+    },
+    "skips": {}
+  },
+  "plan": [
+    [
+      "cq",
+      0
+    ],
+    [
+      "rdp",
+      0
+    ],
+    [
+      "vw",
+      0
+    ],
+    [
+      "cq",
+      4
+    ],
+    [
+      "vw",
+      1
+    ],
+    [
+      "uniform",
+      0
+    ],
+    [
+      "cq_unpinned",
+      0
+    ],
+    [
+      "cq_snapped",
+      0
+    ],
+    [
+      "cq_p1",
+      0
+    ],
+    [
+      "oracle",
+      0
+    ]
+  ],
+  "tuned": {
+    "cq": 4,
+    "rdp": 0,
+    "vw": 1
+  },
+  "confirmatory": true,
+  "code_hash": "3e5715fa89305d8be921061c0c9e0ee9aa20ddb2b22550393130834c1fcd9a52",
+  "seconds": 263.9
+}
