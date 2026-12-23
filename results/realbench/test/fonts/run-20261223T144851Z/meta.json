@@ -1,0 +1,65 @@
+{
+  "dataset": "fonts",
+  "split": "test",
+  "run_id": "run-20261223T144851Z",
+  "n_curves": 400,
+  "load_stats": {
+    "raw_curves": 30524,
+    "too_short": 0,
+    "duplicates": 13026,
+    "eligible": {
+      "dev": 4762,
+      "test": 12736
+    },
+    "clusters": {
+      "dev": 58,
+      "test": 129
+    },
+    "skips": {
+      "fonts character not in font": 342,
+      "fonts empty contour": 18
+    }
+  },
+  "plan": [
+    [
+      "cq",
+      0
+    ],
+    [
+      "rdp",
+      0
+    ],
+    [
+      "vw",
+      0
+    ],
+    [
+      "uniform",
+      0
+    ],
+    [
+      "cq_unpinned",
+      0
+    ],
+    [
+      "cq_snapped",
+      0
+    ],
+    [
+      "cq_p1",
+      0
+    ],
+    [
+      "oracle",
+      0
+    ]
+  ],
+  "tuned": {
+    "cq": 0,
+    "rdp": 0,
+    "vw": 0
+  },
+  "confirmatory": true,
+  "code_hash": "3e5715fa89305d8be921061c0c9e0ee9aa20ddb2b22550393130834c1fcd9a52",
+  "seconds": 340.8
+}
