@@ -411,6 +411,95 @@ def load_fusion360(pattern: str = "fusion360/**/*.json"):
     return gen
 
 
+def font_rank(family: str) -> str:
+    return hashlib.sha256(f"{C.SPLIT_SALT}:fonts:{family}".encode()).hexdigest()
+
+
+def _bezier(ctrl):
+    """One line or Bezier segment as (f(t) at uniform arc length, length)."""
+    P = np.asarray(ctrl, float)
+    n = len(P) - 1
+    if n == 1:
+        return _line(P[0], P[1])
+    binom = [math.comb(n, i) for i in range(n + 1)]
+
+    def at(u):
+        u = np.asarray(u, float)[:, None]
+        return sum(b * (1 - u) ** (n - i) * u ** i * P[i] for i, b in enumerate(binom))
+    u = np.linspace(0.0, 1.0, 1025)
+    s = arclength(at(u))
+    return (lambda t: at(np.interp(np.asarray(t) * s[-1], s, u))), float(s[-1])
+
+
+def load_fonts(pattern: str = "fonts/*/*.ttf"):
+    """Google Fonts glyph outlines (protocol 3.1): every closed contour of the fixed characters.
+
+    One .ttf per family (data/fetch_fonts.py). Variable fonts are read at their default
+    instance. Outlines are exact line and Bezier segments, sampled like the CAD loops:
+    uniform arc length (contour length / 1000) with every segment endpoint inserted.
+    Cluster = family.
+    """
+    def gen():
+        from fontTools.pens.basePen import decomposeQuadraticSegment, decomposeSuperBezierSegment
+        from fontTools.pens.recordingPen import DecomposingRecordingPen
+        from fontTools.ttLib import TTFont
+        for fp in sorted(glob.glob(str(data_root() / pattern))):
+            family = Path(fp).parent.name
+            try:
+                font = TTFont(fp, lazy=True)
+                cmap, glyphs = font.getBestCmap() or {}, font.getGlyphSet()
+            except Exception:
+                SKIPS["fonts parse failure"] += 1
+                continue
+            for ch in C.FONT_CHARS:
+                name = cmap.get(ord(ch))
+                if name is None:
+                    SKIPS["fonts character not in font"] += 1
+                    continue
+                pen = DecomposingRecordingPen(glyphs)
+                try:
+                    glyphs[name].draw(pen)
+                except Exception:
+                    SKIPS["fonts glyph draw failure"] += 1
+                    continue
+                contours, segs, pos, start = [], [], None, None
+                for op, args in pen.value:
+                    if op == "moveTo":
+                        segs, pos = [], args[0]
+                        start = pos
+                    elif op == "lineTo":
+                        segs.append((pos, args[0]))
+                        pos = args[0]
+                    elif op == "qCurveTo":
+                        if args[-1] is None:             # closed contour with no on-curve point
+                            off = list(args[:-1])
+                            start = pos = tuple((np.array(off[-1]) + np.array(off[0])) / 2)
+                            args = tuple(off) + (pos,)
+                        for c1, p1 in decomposeQuadraticSegment(args):
+                            segs.append((pos, c1, p1))
+                            pos = p1
+                    elif op == "curveTo":
+                        for c1, c2, p1 in decomposeSuperBezierSegment(args):
+                            segs.append((pos, c1, c2, p1))
+                            pos = p1
+                    elif op == "closePath":
+                        if pos != start:
+                            segs.append((pos, start))
+                        contours.append(segs)
+                        segs = []
+                    elif op == "endPath":
+                        SKIPS["fonts open contour"] += 1
+                        segs = []
+                for ci, sg in enumerate(contours):
+                    prims = [q for q in map(_bezier, sg) if q[1] > 0]
+                    if not prims:
+                        SKIPS["fonts empty contour"] += 1
+                        continue
+                    yield Curve("", f"{family}/U+{ord(ch):04X}#{ci}", family,
+                                _close(_uniform_with_corners(prims)), True, {"char": ch})
+    return gen
+
+
 def load_dxf(pattern: str = "dxf/**/*.dxf"):
     """DXF via ezdxf. Polylines and block INSERTs are exploded into their LINE/ARC/... pieces;
     every piece is flattened finely on its own and pieces are chained end to end (growing at
@@ -513,6 +602,8 @@ DATASETS = {d.id: d for d in [
     Dataset("uji", "pen strokes", load_uji(), "UJI Pen Characters v2 strokes", "uji/*.txt"),
     Dataset("fusion360", "CAD", load_fusion360(), "Fusion 360 Gallery sketch profile loops",
             "fusion360/**/*.json"),
+    Dataset("fonts", "font outlines", load_fonts(), "Google Fonts glyph outlines, 200 hash-chosen families",
+            "fonts/*/*.ttf"),
     Dataset("dxf", "CAD", load_dxf(), "DXF drawings (lines, arcs, polylines, splines)", "dxf/**/*.dxf"),
 ]}
 

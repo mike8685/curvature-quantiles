@@ -1,25 +1,35 @@
 # Real-data benchmark: pre-registered protocol
 
-Version 1.1 · 2026-10-29 · status: **DRAFT (not frozen)**
+Version 1.2 · 2026-12-23 · status: **DRAFT (not frozen)**
 
 This document fixes, before any held-out result exists, how curvature-quantile
 resampling (CQ) is tested against established polyline simplifiers on real
 curves. Every number the harness produces follows from this file and
 `realbench/config.py`. Anything not specified here is **exploratory** and is
 labelled that way wherever it is reported. Version 1.0 was revised after an
-independent adversarial review; Section 8 lists every change and every result
-that was seen before this version.
+independent adversarial review. Version 1.2 adds one dataset and one hypothesis
+(H4). Section 8 lists every change and every result that was seen before this
+version.
 
 ## 1. Question
 
 At an equal vertex budget K, does CQ approximate real-world curves (maps, GPS
-tracks, pen strokes, CAD outlines) more accurately than Ramer-Douglas-Peucker
+tracks, pen strokes, CAD and font outlines) more accurately than Ramer-Douglas-Peucker
 (RDP) and Visvalingam-Whyatt (VW)?
 
 The synthetic benchmark in the preprint (9 clean analytic families) found a
 geometric-mean error ratio CQ/RDP of 0.72. That is the claim under test. It
 may not transfer: real data is noisy, irregularly sampled, often already
 simplified, and full of straight runs and corners.
+
+**Predictions, stated before any test split is run.** Development runs (Section 8)
+already show CQ losing on maps, GPS and pen strokes, so for those datasets we
+expect H1 to come out "CQ worse". The square-root density is an asymptotic result:
+it assumes a smooth curve and several output vertices per bend. CQ should
+therefore win only on smooth, densely sampled curves with enough budget. H4
+(Section 5.3) tests that on a dataset chosen for smooth outlines. If H4 fails, we
+will conclude that the synthetic advantage has not been shown to transfer to any
+real data we tried.
 
 ## 2. Methods compared
 
@@ -73,7 +83,7 @@ baseline setting stay fixed at their published values.
 
 ## 3. Data
 
-### 3.1 Datasets (all six confirmatory datasets are named now)
+### 3.1 Datasets (all seven confirmatory datasets are named now)
 
 | dataset id | category | source | role |
 | --- | --- | --- | --- |
@@ -83,6 +93,7 @@ baseline setting stay fixed at their published values.
 | `geolife` | GPS | Microsoft GeoLife Trajectories 1.3, every trajectory of every user | confirmatory |
 | `quickdraw_raw` | pen strokes | Google Quick Draw **raw** ndjson, 10 categories fixed by hash (below) | confirmatory |
 | `fusion360` | CAD | Fusion 360 Gallery reconstruction dataset, all designs, profile loops | confirmatory |
+| `fonts` | font outlines | Google Fonts, 200 families fixed by hash (below) | confirmatory; carries H4 |
 | `gpx` | GPS | gpxpy's bundled test tracks (parser fixtures, not a sample) | exploratory |
 | `inkml` | pen strokes | CROHME / MathWriting InkML | exploratory |
 | `uji` | pen strokes | UJI Pen Characters v2 | exploratory |
@@ -93,6 +104,13 @@ the smallest `sha256("realbench-v1:quickdraw:" + name)`: moustache, sun,
 binoculars, stop sign, paint can, strawberry, crocodile, bandage, ambulance,
 nose. They were chosen by hash, not by eye, and before any pen data was seen.
 The loader reads no other category.
+
+**Font families.** From github.com/google/fonts at commit `ba5b6e57`, the 200
+directories under `ofl/` that hold a `.ttf` file and have the smallest
+`sha256("realbench-v1:fonts:" + directory)`. One file per family: the first in
+name order whose name contains "Regular", else the first without "Italic", else
+the first. Every closed contour of A-Z, a-z and 0-9 is one curve. Families were
+chosen by hash, not by eye; decorative and rough designs stay in.
 
 **Whole corpora only.** GeoLife, Quick Draw and Fusion 360 are used in full, as
 published, with no hand selection. A confirmatory dataset whose data never
@@ -111,6 +129,7 @@ as the independent units (Section 5):
 | GeoLife | the user |
 | Quick Draw | the drawing |
 | Fusion 360 | the project |
+| Fonts | the font family |
 | InkML | the writer annotation, else the file |
 | UJI | the writer |
 | GPX / DXF | the file |
@@ -130,7 +149,7 @@ as the independent units (Section 5):
   order is kept.
 - GPX: only track segments are used; routes and waypoints are plans, not
   recordings.
-- CAD loops are sampled at uniform arc-length spacing (loop length / 1000) with
+- CAD loops and font contours are sampled at uniform arc-length spacing (loop length / 1000) with
   every primitive endpoint inserted. Curvature-dependent sampling is not used,
   because it would hand vertex-subset methods free corner vertices and CQ a
   ready-made density.
@@ -223,6 +242,17 @@ reported for every comparison.
 | H2 | `cq` vs `vw` | c = 0 for both |
 | H3 | `cq` vs `rdp` | each at its own dev-tuned c |
 
+**H4 (fonts only): the regime test.** `cq` vs `rdp`, c = 0, on the (curve, K)
+pairs of `fonts` that satisfy both
+
+- total turning / N <= 0.05 rad (smooth, densely sampled input), and
+- total turning / (K - 1) <= 0.7 rad (several output vertices per bend).
+
+Predicted decision: "CQ better". Both limits depend only on the input curve and K.
+They came from exploratory synthetic runs (Section 8), not from any font result.
+Total turning includes corners. For every other dataset the same split is reported
+as a secondary, descriptive result.
+
 **Scores.** For each curve and K, `lr = log(max(H_A, tau) / max(H_B, tau))`.
 The curve score is the mean lr over that curve's K values, and the cluster score
 is the mean over the cluster's curves.
@@ -237,8 +267,8 @@ is the mean over the cluster's curves.
 - **Win and loss rates:** the share of clusters where A beats B, and where it
   loses.
 - **Multiplicity:**
-  - 6 datasets x 3 comparisons = 18 planned tests.
-  - Bonferroni alpha = 0.05 / 18 = 0.00278 per test, applied as each dataset
+  - 7 datasets x 3 comparisons + H4 = 22 planned tests.
+  - Bonferroni alpha = 0.05 / 22 = 0.00227 per test, applied as each dataset
     completes.
   - The final report also gives Holm-adjusted p-values, with tests not run
     counted as p = 1.
@@ -266,6 +296,7 @@ pinning switches off (no corner, or more than K-2 corners) is reported.
 ### 5.5 Secondary analyses (reported in full, no confirmatory claims)
 
 - H1 to H3 under each secondary metric.
+- H1 inside and outside the H4 regime, per dataset.
 - Breakdown by actual budget fraction K/N, in bins at 3%, 7% and 15%.
 - Spearman correlations of per-curve H1 log ratio with N, total turning,
   straight-run fraction and K/N.
@@ -306,6 +337,13 @@ curves. Test geometry is parsed only to count clusters.
 - **Line-and-arc CAD only.** The Fusion 360 set excludes loops with splines and
   ellipses. Such loops are fitted exactly by vertex subsets at small K, which
   favours RDP/VW. Many exact-fit ties are expected, and they are reported.
+- **Fonts are designed curves.** Outlines are lines and Bezier segments drawn by
+  people, with no measurement noise. A win there supports CQ on clean designed
+  geometry, not on measured data. Many glyphs are polygons that RDP and VW fit
+  exactly.
+- **The regime is a two-number summary.** On the dev sets available before v1.2 it
+  does not predict the outcome (Section 8). It is a necessary condition suggested
+  by theory, not a validated classifier.
 - **Metric choice.** The primary metric is the objective RDP greedily targets.
   RMS is reported because an equal-error density such as CQ's may do better
   there. The primary metric was chosen to test the preprint's claim.
@@ -420,3 +458,25 @@ change to the hypotheses, the primary metric, the budgets or the methods.
    - UJI ids are unique per stroke, InkML is clustered by writer, GPX routes are
      excluded;
    - loader skips and pinning switch-off are counted.
+
+**v1.1 to v1.2 (2026-12-23, before any freeze and before any method was run on a
+font curve).** Existing hypotheses, primary metric, budgets, methods and datasets
+are unchanged.
+
+1. Added the confirmatory dataset `fonts` and hypothesis H4.
+2. Planned tests rise from 18 to 22, so alpha falls to 0.00227 for every test.
+3. The dev decisions above were computed at the v1.1 alpha. Every dev split must be
+   rerun with the v1.2 code before its dataset can be frozen (the freeze command
+   enforces this).
+
+Exploratory work seen before writing H4:
+
+- With the smoothing level chosen per curve and per K in CQ's favour, CQ still had
+  1.2 to 2.0 times the error of unsmoothed RDP on the five dev sets.
+- Mean turning per vertex is 0.003 to 0.024 rad on the nine synthetic families and
+  has dev-set medians of 0.28 to 0.55 rad.
+- On synthetic curves, coarser sampling, a ripple of about 0.1% of curve size, or
+  fewer vertices per bend each removed CQ's advantage. The 0.05 and 0.7 rad limits
+  are rounded from those runs.
+- **Evidence against a simple regime rule:** 19 dev (curve, K) pairs (10 Omniglot,
+  9 GeoLife) already satisfy both limits, and CQ won none of them.

@@ -44,7 +44,7 @@ Every number in the paper is read from `paper/generated/numbers.tex`, which `run
 
 ## Real-data benchmark (pre-registered, in progress)
 
-`realbench/` tests the resampling claim on real curves: Natural Earth maps, GPX tracks, pen strokes and CAD outlines. The plan is fixed in [`realbench/PROTOCOL.md`](realbench/PROTOCOL.md) before any held-out result exists. Raw data layout is described in [`data/README.md`](data/README.md).
+`realbench/` tests the resampling claim on real curves: maps, GPS tracks, pen strokes, CAD outlines and font outlines. The plan is fixed in [`realbench/PROTOCOL.md`](realbench/PROTOCOL.md) before any held-out result exists. Raw data layout is described in [`data/README.md`](data/README.md).
 
 ```bash
 pip install -e ".[realdata]"

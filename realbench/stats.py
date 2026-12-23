@@ -31,6 +31,12 @@ def log_ratios(df: pd.DataFrame, a: str, b: str, ca: str | int, cb: str | int, m
                          "exact_a": j[metric] <= tau, "exact_b": j[metric + "_b"] <= tau}).reset_index()
 
 
+def in_regime(df: pd.DataFrame) -> pd.Series:
+    """Smooth, well-resolved (curve, K) rows (protocol 5.3, H4). Uses the input and K only."""
+    return ((df.total_turning / df.N <= C.REGIME_TURN_PER_VERTEX)
+            & (df.total_turning / (df.K - 1) <= C.REGIME_TURN_PER_SEGMENT))
+
+
 def cluster_scores(lr: pd.DataFrame) -> pd.Series:
     curve = lr.groupby(["cluster", "curve_id"])["lr"].mean()
     return curve.groupby("cluster").mean()

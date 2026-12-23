@@ -2,7 +2,7 @@
 
 import math
 
-PROTOCOL_VERSION = "1.1"
+PROTOCOL_VERSION = "1.2"
 SEED = 20261028
 SPLIT_SALT = "realbench-v1"
 DEV_FRACTION = 0.30
@@ -18,6 +18,13 @@ MAP_CELL_DEG = 10.0                      # map clusters: 10 x 10 degree cell of 
 # categories with the smallest sha256("realbench-v1:quickdraw:" + name)
 QUICKDRAW_CATEGORIES = ("moustache", "sun", "binoculars", "stop sign", "paint can",
                         "strawberry", "crocodile", "bandage", "ambulance", "nose")
+
+# font outlines, fixed before any font curve was run through a method: from google/fonts at
+# this commit, the FONT_FAMILIES families under ofl/ with the smallest
+# sha256("realbench-v1:fonts:" + family directory); one file per family; these characters
+FONTS_COMMIT = "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9"
+FONT_FAMILIES = 200
+FONT_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
 
 # budgets
 BUDGET_RATIOS = (0.02, 0.05, 0.10, 0.20)
@@ -48,14 +55,20 @@ CONFIRMATORY_COMPARISONS = (
     ("H2", "cq", "vw", "c0"),
     ("H3", "cq", "rdp", "tuned"),
 )
-# all six confirmatory datasets are named now, before any of their data is in hand
-CONFIRMATORY_DATASETS = ("ne_coastline", "ne_rivers", "ne_roads", "geolife", "quickdraw_raw", "fusion360")
+# all confirmatory datasets are named before any test split is run
+CONFIRMATORY_DATASETS = ("ne_coastline", "ne_rivers", "ne_roads", "geolife", "quickdraw_raw", "fusion360", "fonts")
+# H4 (protocol 5.3): the one place CQ is predicted to win. H1 restricted to smooth, well-resolved
+# (curve, K) pairs of one dataset. Both limits use the input curve and K only, never an error.
+REGIME_TEST = ("H4", "cq", "rdp", "c0")
+REGIME_DATASET = "fonts"
+REGIME_TURN_PER_VERTEX = 0.05            # total turning / N, radians
+REGIME_TURN_PER_SEGMENT = 0.7            # total turning / (K - 1), radians
 ALPHA_FAMILY = 0.05
-N_PLANNED_TESTS = len(CONFIRMATORY_DATASETS) * len(CONFIRMATORY_COMPARISONS)
+N_PLANNED_TESTS = len(CONFIRMATORY_DATASETS) * len(CONFIRMATORY_COMPARISONS) + 1   # + H4
 ALPHA_PER_TEST = ALPHA_FAMILY / N_PLANNED_TESTS
 BOOTSTRAP_RESAMPLES = 20_000
 EQUIVALENCE_MARGIN = 1.05
 MIN_TEST_CLUSTERS = 30
 
 # software versions recorded at freeze and required at test time
-TRACKED_PACKAGES = ("numpy", "scipy", "pandas", "shapely", "gpxpy", "ezdxf")
+TRACKED_PACKAGES = ("numpy", "scipy", "pandas", "shapely", "gpxpy", "ezdxf", "fontTools")

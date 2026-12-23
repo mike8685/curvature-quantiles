@@ -169,3 +169,40 @@ def test_test_split_refuses_without_freeze(monkeypatch):
     from realbench.runner import run_test
     with pytest.raises(SystemExit):
         run_test("ne_roads", allow_unpushed=True)
+
+
+def test_font_contours_are_exact_closed_and_uniform(tmp_path, monkeypatch):
+    from fontTools.fontBuilder import FontBuilder
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    pen = TTGlyphPen(None)                       # O: quadratic blob; hole: square
+    pen.moveTo((0, 500)); pen.qCurveTo((0, 1000), (500, 1000)); pen.qCurveTo((1000, 1000), (1000, 500))
+    pen.qCurveTo((1000, 0), (500, 0)); pen.qCurveTo((0, 0), (0, 500)); pen.closePath()
+    pen.moveTo((400, 400)); pen.lineTo((600, 400)); pen.lineTo((600, 600)); pen.lineTo((400, 600)); pen.closePath()
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder([".notdef", "O"]); fb.setupCharacterMap({ord("O"): "O"})
+    fb.setupGlyf({".notdef": TTGlyphPen(None).glyph(), "O": pen.glyph()})
+    fb.setupHorizontalMetrics({".notdef": (0, 0), "O": (1000, 0)}); fb.setupHorizontalHeader()
+    fb.setupOS2(); fb.setupPost(); fb.setupNameTable({"familyName": "T"})
+    (tmp_path / "fonts" / "t").mkdir(parents=True)
+    fb.save(tmp_path / "fonts" / "t" / "T-Regular.ttf")
+    monkeypatch.setenv("REALBENCH_DATA", str(tmp_path))
+    from realbench.datasets import DATASETS
+    cs = list(DATASETS["fonts"].loader())
+    assert len(cs) == 2 and all(c.closed and np.array_equal(c.pts[0], c.pts[-1]) for c in cs)
+    from curvquant.core import turning_angles
+    for c in cs:
+        d = np.hypot(*np.diff(c.pts, axis=0).T)
+        assert 1000 <= len(c.pts) <= 1006 and d.max() / d.min() < 1.02
+        assert turning_angles(c.pts, closed=True)[1].sum() == pytest.approx(2 * np.pi, rel=0.01)
+    blob, sq = cs
+    x, y = blob.pts[(blob.pts[:, 0] <= 500) & (blob.pts[:, 1] >= 500)].T / 1000
+    # on (0,.5)-(0,1)-(.5,1): x = u^2/2, y = 1 - (1-u)^2/2
+    assert np.allclose(y, 1 - (1 - np.sqrt(2 * x)) ** 2 / 2, atol=1e-6)
+    assert {(400, 400), (600, 400), (600, 600), (400, 600)} <= {tuple(p) for p in np.round(sq.pts).astype(int)}
+
+
+def test_regime_uses_input_only_and_planned_tests_include_h4():
+    from realbench.stats import in_regime
+    df = pd.DataFrame({"total_turning": [6.3, 6.3, 60.0], "N": [1000, 1000, 1000], "K": [20, 8, 200]})
+    assert in_regime(df).tolist() == [True, False, False]
+    assert C.N_PLANNED_TESTS == 22

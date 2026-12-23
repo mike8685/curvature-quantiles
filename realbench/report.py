@@ -10,7 +10,7 @@ from scipy.stats import spearmanr
 
 from . import config as C
 from .runner import RESULTS
-from .stats import compare, decide, holm, log_ratios
+from .stats import compare, decide, holm, in_regime, log_ratios
 
 
 def _dev_run(dataset: str):
@@ -94,6 +94,14 @@ def analyse(df: pd.DataFrame, tuned: dict) -> dict:
             cur["kn"] = cur.kn / cur.N
             out["correlates"] = {f: float(spearmanr(cur.lr, cur[f]).statistic) for f in ("N", "turning", "straight", "kn")
                                  if cur[f].nunique() > 1}
+    hid, a, b, _ = C.REGIME_TEST
+    reg = in_regime(df)
+    if len(df) and df.dataset.iloc[0] == C.REGIME_DATASET:
+        out["confirmatory"][hid] = compare(log_ratios(df[reg], a, b, 0, 0, C.PRIMARY_METRIC)) | {
+            "a": a, "b": b, "mode": "c0, in regime"}
+    else:
+        out["secondary"]["H1/in regime"] = compare(log_ratios(df[reg], a, b, 0, 0, C.PRIMARY_METRIC))
+    out["secondary"]["H1/out of regime"] = compare(log_ratios(df[~reg], a, b, 0, 0, C.PRIMARY_METRIC))
     from .methods import ABLATIONS
     for m in ("vw",) + tuple(ABLATIONS):
         out["ablations"][m] = compare(log_ratios(df, m, "rdp", 0, 0, C.PRIMARY_METRIC))

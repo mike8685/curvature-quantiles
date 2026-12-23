@@ -15,7 +15,7 @@ dependencies = ["numpy>=1.26", "scipy>=1.11"]
 [project.optional-dependencies]
 experiments = ["matplotlib>=3.8", "pandas>=2.0"]
 test = ["pytest>=7"]
-realdata = ["pandas>=2.0", "shapely>=2.0", "gpxpy>=1.5", "ezdxf>=1.1"]
+realdata = ["pandas>=2.0", "shapely>=2.0", "gpxpy>=1.5", "ezdxf>=1.1", "fonttools>=4.40"]
 
 [tool.setuptools.packages.find]
 where = ["src", "."]
