@@ -14,6 +14,7 @@
 
 \input{generated/numbers}
 \input{generated/realbench}
+\input{generated/exploratory}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -35,7 +36,7 @@
 \address{Independent researcher, Odenton, Maryland, USA}
 \email{michaelj.wish@gmail.com}
 
-\date{Preprint v0.2.0, December 23, 2026 (v0.1.0: October 19, 2026). Draft for comment.}
+\date{Preprint v0.2.1, December 23, 2026 (v0.1.0: October 19, 2026). Draft for comment.}
 
 \keywords{total absolute curvature, quantiles, turning function, Wasserstein distance, polygonal approximation, curve simplification}
 \subjclass[2020]{53A04, 65D18, 68U05, 49Q22}
@@ -302,7 +303,7 @@ For the spiral with $K=50$, the setting of an earlier technical report, uniform,
 \end{table}
 
 \subsection{Cost}
-CQ resampling is linear in $N$ with no recursion or heap. \Cref{tab:timing} gives single-threaded Python timings on the spiral with $K=N/50$. These are indicative only: CQ, uniform, and the inner loop of RDP are vectorized NumPy, VW is a pure-Python heap, and a compiled implementation would change all four columns.
+CQ resampling is linear in $N$ with no recursion or heap. \Cref{tab:timing} gives single-threaded Python timings on the spiral with $K=N/50$. These are indicative only: CQ, uniform, and the inner loop of RDP are vectorized NumPy, VW is a pure-Python heap, and a compiled implementation changes the picture: in C the gap between CQ and RDP is much smaller (\cref{sec:explore}).
 
 \begin{table}[t]
 \centering\small
@@ -327,15 +328,45 @@ Development runs had already pointed the same way before the freeze, and are dis
 \resizebox{\textwidth}{!}{\input{generated/tab_realbench}}
 \end{table}
 
+\subsection{Exploratory: size of the errors, and speed}\label{sec:explore}
+\emph{This subsection is exploratory. It was not pre-registered, and was done after the held-out results of \cref{sec:real} were known.} It asks two practical questions that error ratios leave open: are the errors large enough to matter, and does speed compensate for them?
+
+\emph{Size of the errors.} \Cref{tab:abserror} gives median held-out errors at a 10\% vertex budget. On font outlines the typical errors of both methods are far below anything visible, and the ratio in \cref{tab:realbench} is driven by outlines that RDP fits exactly. On maps and GPS tracks the difference is material: kilometres on the map layers and tens of metres on the tracks.
+
+\begin{table}[t]
+\centering\small
+\caption{Exploratory. Median directed Hausdorff error on the held-out curves for which the 10\% budget was run. Curve size is the longer side of the bounding box. Font units have no physical length.}
+\label{tab:abserror}
+\input{generated/tab_abserror}
+\end{table}
+
+\emph{Speed on real curves.} We timed C versions of both methods on one core, using development curves only (\cref{tab:creal}). The C versions agree with the reference code on all \xcChecked{} open curves checked. CQ is timed without corner pinning, which favours it slightly. At equal $K$ neither method has a large advantage. At equal error, RDP reaches the error of published CQ with fewer points and in less time on the maps and GPS tracks; on font outlines CQ is slightly ahead.
+
+\begin{table}[t]
+\centering\small
+\caption{Exploratory. Compiled timings on real development curves at a 10\% budget (medians for times and points, geometric means for ratios; above 1 means CQ is faster). ``Same error'' uses the smallest tested RDP budget whose error is at most that of CQ; the last column counts curves with such a match, since curves that CQ fits exactly are left out.}
+\label{tab:creal}
+\resizebox{\textwidth}{!}{\input{generated/tab_creal}}
+\end{table}
+
+\emph{Where CQ does win.} On the six smooth synthetic families, large inputs with a generous budget favour CQ on both counts (\cref{tab:csyn}). For $N\ge10^4$ and $K=N/10$ it is $\xcSpeedLo$ to $\xcSpeedHi$ times faster than RDP, and where the error was measured ($N\le10^5$) it is $\xcErrLo$ to $\xcErrHi$ times that of RDP. With only 20 output points RDP is faster at every size. This is a narrower gap than the Python timings suggest: at $N=10^5$ and $K=N/50$ the speed ratio is $\xcMid$ in C, averaged over the six families, against $\xcPySpeed$ in \cref{tab:timing} for the spiral. The setting where CQ may be useful is therefore very large, smooth, densely sampled curves with many output points. We have shown this on synthetic curves only.
+
+\begin{table}[t]
+\centering\small
+\caption{Exploratory. Compiled timings and errors on six smooth synthetic families (spiral, clothoid, sigmoid, ellipse, Fourier star, Lissajous), geometric means. Time above 1 means CQ is faster; error below 1 means CQ is more accurate. Errors were not computed at $N=10^6$.}
+\label{tab:csyn}
+\resizebox{\textwidth}{!}{\input{generated/tab_csyn}}
+\end{table}
+
 % =====================================================================
 \section{Discussion}\label{sec:discussion}
 
 Treating $|\kappa|\dd s$ as a distribution gives a small, coherent vocabulary for where curves turn: medians with closed forms on convex arcs, quantile gaps that flag separated bends, and a transport distance that is invariant by construction. The theory is elementary and several pieces overlap with earlier work, which we have tried to credit precisely: the cumulative distribution is Tumpach's curvature-proportional parameterization \cite{tumpach2023canonical}, the distance is a turning-function distance on convex arcs \cite{arkin1991metric}, and the $|\kappa|^{1/2}$ density is classical \cite{mcclure1975}. Two findings were not in our starting notes and may be the most useful to others: the square-root sensitivity of the median at an inflection (\cref{rem:sqrt}), and the failure of an advantage over RDP on smooth synthetic curves to transfer to real ones.
 
-The limitations are as important as the results. The unsigned measure discards chirality, so $D$ cannot separate an S from a U. The profile distance on closed curves depends on the start point unless a circular transport distance is used \cite{delon2009circle}. Every curvature statistic here is sensitive to noise and needs smoothing whose scale must be chosen. The simplification advantage is confined to smooth synthetic curves: it did not survive a held-out test on real data (\cref{sec:real}), so we do not recommend CQ resampling over RDP for practical simplification. A comparison with reduced-search dynamic programming \cite{kolesnikov2003} and a compiled implementation remain open, as is a comparison with elastic shape analysis \cite{srivastava2011elastic} and curvature scale space \cite{mokhtarian1992} for shape retrieval.
+The limitations are as important as the results. The unsigned measure discards chirality, so $D$ cannot separate an S from a U. The profile distance on closed curves depends on the start point unless a circular transport distance is used \cite{delon2009circle}. Every curvature statistic here is sensitive to noise and needs smoothing whose scale must be chosen. The simplification advantage is confined to smooth synthetic curves: it did not survive a held-out test on real data (\cref{sec:real}), so we do not recommend CQ resampling over RDP for general practical use. A possible exception, seen so far only in exploratory runs on synthetic curves, is very large, smooth, densely sampled input with many output points (\cref{sec:explore}). A comparison with reduced-search dynamic programming \cite{kolesnikov2003} and a test of that exception on real data remain open, as is a comparison with elastic shape analysis \cite{srivastava2011elastic} and curvature scale space \cite{mokhtarian1992} for shape retrieval.
 
 \section*{Reproducibility}
-The Python package \texttt{curvquant}, unit tests, and the script \texttt{experiments/run\_all.py} that regenerates every number, table, and figure in this note are available at \repo{} and archived on Zenodo (\href{https://doi.org/10.5281/zenodo.23483923}{doi:10.5281/zenodo.23483923}). Numbers in the text are inserted automatically from the scripts' output; those of \cref{sec:real} come from \texttt{experiments/realbench\_numbers.py} and the logged test runs.
+The Python package \texttt{curvquant}, unit tests, and the script \texttt{experiments/run\_all.py} that regenerates every number, table, and figure in this note are available at \repo{} and archived on Zenodo (\href{https://doi.org/10.5281/zenodo.23483923}{doi:10.5281/zenodo.23483923}). Numbers in the text are inserted automatically from the scripts' output; those of \cref{sec:real} come from \texttt{experiments/realbench\_numbers.py} and the logged test runs, and those of \cref{sec:explore} from \texttt{experiments/exploratory\_cost.py}.
 
 \section*{Acknowledgments}
 The author used AI assistants for exploratory computation, literature search, and drafting; every number in this version is recomputed by the released code.

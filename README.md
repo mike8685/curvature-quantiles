@@ -64,8 +64,12 @@ Verified by this code:
 - Profile distance = Wasserstein-1, exactly similarity- and reparameterization-invariant; on convex arcs it equals the normalized turning-function distance.
 - On nine **synthetic**, noise-free curve families of 1000 points each, quantile resampling with p = 1/2 beats fixed-K RDP (geometric-mean error ratio ≈ 0.72 over 45 family/budget pairs; 95% interval over the nine families 0.59 to 0.87) and lands within ≈1.3× of the optimal vertex subset. It does not carry over to real data (below).
 
+Exploratory (after the frozen test, not pre-registered; `experiments/exploratory_cost.py`):
+- On six smooth synthetic families with 10,000+ points and a budget of N/10, compiled CQ is about 2 to 3 times faster than compiled RDP, with about half the error where measured. Not shown on real data.
+
 Not supported:
 - Under measurement noise, smoothed RDP beats quantile resampling in every case tested.
+- Speed as a general selling point. In C, CQ and RDP take similar time on real curves, and on maps and GPS tracks RDP reaches CQ's error with fewer points and less time.
 - Real data. In the pre-registered held-out test (`results/realbench/report_test.md`), quantile resampling had 1.8 to 4.3 times the error of RDP and was worse on all five datasets run: coastlines, rivers, roads, GPS tracks and font outlines. A pre-stated prediction that it would win on smooth, densely sampled outlines also failed. Quick Draw and Fusion 360 are planned but not yet run.
 - As a stroke classifier the unsigned profile distance is weaker than the signed turning function under strong perturbation.
 - The profile distance ignores the sign of curvature (an S and a U can be at distance 0) and depends on the start point for closed curves.
