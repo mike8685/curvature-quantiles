@@ -42,7 +42,7 @@ cd paper && latexmk -pdf main.tex
 
 Every number in the paper is read from `paper/generated/numbers.tex`, which `run_all.py` writes. Nothing is typed in by hand.
 
-## Real-data benchmark (pre-registered, in progress)
+## Real-data benchmark (pre-registered; five of seven datasets run)
 
 `realbench/` tests the resampling claim on real curves: maps, GPS tracks, pen strokes, CAD outlines and font outlines. The plan is fixed in [`realbench/PROTOCOL.md`](realbench/PROTOCOL.md) before any held-out result exists. Raw data layout is described in [`data/README.md`](data/README.md).
 
@@ -62,11 +62,11 @@ python -m realbench report            # every pre-registered result, wins and lo
 Verified by this code:
 - Closed-form curvature medians on convex graphs; the median at an inflection is square-root sensitive to boundary-slope mismatch.
 - Profile distance = Wasserstein-1, exactly similarity- and reparameterization-invariant; on convex arcs it equals the normalized turning-function distance.
-- On nine **synthetic**, noise-free curve families of 1000 points each, quantile resampling with p = 1/2 beats fixed-K RDP (geometric-mean error ratio ≈ 0.72 over 45 family/budget pairs; 95% interval over the nine families 0.59 to 0.87) and lands within ≈1.3× of the optimal vertex subset. This is a statement about those synthetic curves only.
+- On nine **synthetic**, noise-free curve families of 1000 points each, quantile resampling with p = 1/2 beats fixed-K RDP (geometric-mean error ratio ≈ 0.72 over 45 family/budget pairs; 95% interval over the nine families 0.59 to 0.87) and lands within ≈1.3× of the optimal vertex subset. It does not carry over to real data (below).
 
 Not supported:
 - Under measurement noise, smoothed RDP beats quantile resampling in every case tested.
-- Any claim about real data. Preliminary development-split runs of the real-data benchmark (`realbench/`) show quantile resampling losing to RDP on maps, GPS tracks, pen strokes and font outlines. The held-out test is not yet run; see `realbench/PROTOCOL.md` section 8.
+- Real data. In the pre-registered held-out test (`results/realbench/report_test.md`), quantile resampling had 1.8 to 4.3 times the error of RDP and was worse on all five datasets run: coastlines, rivers, roads, GPS tracks and font outlines. A pre-stated prediction that it would win on smooth, densely sampled outlines also failed. Quick Draw and Fusion 360 are planned but not yet run.
 - As a stroke classifier the unsigned profile distance is weaker than the signed turning function under strong perturbation.
 - The profile distance ignores the sign of curvature (an S and a U can be at distance 0) and depends on the start point for closed curves.
 
