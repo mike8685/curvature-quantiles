@@ -1,0 +1,66 @@
+{
+  "dataset": "ne_roads",
+  "split": "test",
+  "run_id": "run-20261223T143246Z",
+  "n_curves": 400,
+  "load_stats": {
+    "raw_curves": 56645,
+    "too_short": 54220,
+    "duplicates": 0,
+    "eligible": {
+      "dev": 750,
+      "test": 1675
+    },
+    "clusters": {
+      "dev": 59,
+      "test": 130
+    },
+    "skips": {}
+  },
+  "plan": [
+    [
+      "cq",
+      0
+    ],
+    [
+      "rdp",
+      0
+    ],
+    [
+      "vw",
+      0
+    ],
+    [
+      "cq",
+      2
+    ],
+    [
+      "uniform",
+      0
+    ],
+    [
+      "cq_unpinned",
+      0
+    ],
+    [
+      "cq_snapped",
+      0
+    ],
+    [
+      "cq_p1",
+      0
+    ],
+    [
+      "oracle",
+      0
+    ]
+  ],
+  "tuned": {
+    "cq": 2,
+    "rdp": 0,
+    "vw": 0
+  },
+  "confirmatory": true,
+  "code_hash": "3e5715fa89305d8be921061c0c9e0ee9aa20ddb2b22550393130834c1fcd9a52",
+  "seconds": 75.2
+}
