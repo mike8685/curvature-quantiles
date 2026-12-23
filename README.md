@@ -66,7 +66,7 @@ Verified by this code:
 
 Not supported:
 - Under measurement noise, smoothed RDP beats quantile resampling in every case tested.
-- Any claim about real data. Preliminary development-split runs of the real-data benchmark (`realbench/`) show quantile resampling losing to RDP on maps, GPS tracks and pen strokes. The held-out test is not yet run; see `realbench/PROTOCOL.md` section 8.
+- Any claim about real data. Preliminary development-split runs of the real-data benchmark (`realbench/`) show quantile resampling losing to RDP on maps, GPS tracks, pen strokes and font outlines. The held-out test is not yet run; see `realbench/PROTOCOL.md` section 8.
 - As a stroke classifier the unsigned profile distance is weaker than the signed turning function under strong perturbation.
 - The profile distance ignores the sign of curvature (an S and a U can be at distance 0) and depends on the start point for closed curves.
 

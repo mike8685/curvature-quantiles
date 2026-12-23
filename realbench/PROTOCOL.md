@@ -489,3 +489,13 @@ change, so every family seen in that first run stays in dev and no test family h
 been run. Result of that first run (150 curves, 98 clusters, superseded): H1 GMR
 1.87 [95% 1.25, 3.00], H4 GMR 2.07 [1.30, 3.58], CQ better on 51% of clusters under
 H4. This does **not** support the H4 prediction. H4 is left exactly as stated.
+
+**Font dev run on the corrected sample (2026-12-23, 150 curves, 51 clusters; split
+sizes 58 dev / 129 test families).** GMR = CQ error / RDP error, Hausdorff: H1 1.70
+[95% 1.25, 2.48], H2 (vs VW) 1.27 [0.92, 1.89], tuned H3 1.70 (every method chose
+c = 0), H4 1.83 [1.29, 2.85]; CQ better on 29% of clusters under H4 and worse on 63%.
+**The dev data point against H4.** Much of the ratio comes from 35 in-regime pairs
+where RDP is exact and CQ is not. On the 385 in-regime pairs that neither method fits
+exactly, CQ won 59% of pairs but the cluster-level GMR is 1.04 [0.92, 1.20], so no
+advantage is shown there either (post hoc, descriptive). H4 and the method are
+**not** being changed in response.

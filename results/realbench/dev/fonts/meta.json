@@ -3,20 +3,20 @@
   "split": "dev",
   "n_curves": 150,
   "load_stats": {
-    "raw_curves": 47414,
+    "raw_curves": 30524,
     "too_short": 0,
-    "duplicates": 30543,
+    "duplicates": 13026,
     "eligible": {
-      "dev": 16871,
-      "test": 0
+      "dev": 4762,
+      "test": 12736
     },
     "clusters": {
-      "dev": 186,
-      "test": 0
+      "dev": 58,
+      "test": 129
     },
     "skips": {
-      "fonts character not in font": 208,
-      "fonts empty contour": 4
+      "fonts character not in font": 342,
+      "fonts empty contour": 18
     }
   },
   "plan": [
@@ -118,7 +118,7 @@
     "rdp": 0,
     "vw": 0
   },
-  "code_hash": "e5b56a12cf14e1d12120a1e738bcfa667c7cb044d42fe9cf95025640a17028d8",
+  "code_hash": "1c275338578a4a72ac3453f46025245a0d65319cf2ef1c3d75a4b8134de5188c",
   "versions": {
     "numpy": "2.5.3",
     "scipy": "1.18.1",
@@ -128,5 +128,5 @@
     "ezdxf": "1.4.5",
     "fontTools": "4.67.0"
   },
-  "seconds": 335.1
+  "seconds": 308.1
 }
