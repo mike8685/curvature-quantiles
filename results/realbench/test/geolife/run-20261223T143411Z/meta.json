@@ -1,0 +1,66 @@
+{
+  "dataset": "geolife",
+  "split": "test",
+  "run_id": "run-20261223T143411Z",
+  "n_curves": 400,
+  "load_stats": {
+    "raw_curves": 18670,
+    "too_short": 1234,
+    "duplicates": 825,
+    "eligible": {
+      "dev": 5323,
+      "test": 11288
+    },
+    "clusters": {
+      "dev": 46,
+      "test": 123
+    },
+    "skips": {}
+  },
+  "plan": [
+    [
+      "cq",
+      0
+    ],
+    [
+      "rdp",
+      0
+    ],
+    [
+      "vw",
+      0
+    ],
+    [
+      "cq",
+      4
+    ],
+    [
+      "uniform",
+      0
+    ],
+    [
+      "cq_unpinned",
+      0
+    ],
+    [
+      "cq_snapped",
+      0
+    ],
+    [
+      "cq_p1",
+      0
+    ],
+    [
+      "oracle",
+      0
+    ]
+  ],
+  "tuned": {
+    "cq": 4,
+    "rdp": 0,
+    "vw": 0
+  },
+  "confirmatory": true,
+  "code_hash": "3e5715fa89305d8be921061c0c9e0ee9aa20ddb2b22550393130834c1fcd9a52",
+  "seconds": 871.9
+}
