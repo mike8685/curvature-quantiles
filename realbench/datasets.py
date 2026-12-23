@@ -412,7 +412,8 @@ def load_fusion360(pattern: str = "fusion360/**/*.json"):
 
 
 def font_rank(family: str) -> str:
-    return hashlib.sha256(f"{C.SPLIT_SALT}:fonts:{family}".encode()).hexdigest()
+    # NOT the split hash (SPLIT_SALT:fonts:family): ranking by that would put every family in dev
+    return hashlib.sha256(f"{C.SPLIT_SALT}:font-sample:{family}".encode()).hexdigest()
 
 
 def _bezier(ctrl):

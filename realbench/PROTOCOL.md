@@ -107,7 +107,7 @@ The loader reads no other category.
 
 **Font families.** From github.com/google/fonts at commit `ba5b6e57`, the 200
 directories under `ofl/` that hold a `.ttf` file and have the smallest
-`sha256("realbench-v1:fonts:" + directory)`. One file per family: the first in
+`sha256("realbench-v1:font-sample:" + directory)`. One file per family: the first in
 name order whose name contains "Regular", else the first without "Italic", else
 the first. Every closed contour of A-Z, a-z and 0-9 is one curve. Families were
 chosen by hash, not by eye; decorative and rough designs stay in.
@@ -480,3 +480,12 @@ Exploratory work seen before writing H4:
   are rounded from those runs.
 - **Evidence against a simple regime rule:** 19 dev (curve, K) pairs (10 Omniglot,
   9 GeoLife) already satisfy both limits, and CQ won none of them.
+
+**Font sample corrected (2026-12-23, after one font dev run).** The first v1.2 draft
+ranked families by the same hash string that assigns dev or test, so all 200
+families fell in dev and the test split was empty. The sample now uses a separate
+hash string, and selfcheck fails on an empty split. The split rule itself did not
+change, so every family seen in that first run stays in dev and no test family has
+been run. Result of that first run (150 curves, 98 clusters, superseded): H1 GMR
+1.87 [95% 1.25, 3.00], H4 GMR 2.07 [1.30, 3.58], CQ better on 51% of clusters under
+H4. This does **not** support the H4 prediction. H4 is left exactly as stated.

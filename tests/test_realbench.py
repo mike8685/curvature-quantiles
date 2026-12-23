@@ -206,3 +206,10 @@ def test_regime_uses_input_only_and_planned_tests_include_h4():
     df = pd.DataFrame({"total_turning": [6.3, 6.3, 60.0], "N": [1000, 1000, 1000], "K": [20, 8, 200]})
     assert in_regime(df).tolist() == [True, False, False]
     assert C.N_PLANNED_TESTS == 22
+
+
+def test_font_sample_hash_is_independent_of_the_split_hash():
+    from realbench.datasets import font_rank
+    fams = sorted((f"family{i}" for i in range(2000)), key=font_rank)[:200]
+    dev = np.mean([split_of("fonts", f) == "dev" for f in fams])
+    assert 0.2 < dev < 0.4

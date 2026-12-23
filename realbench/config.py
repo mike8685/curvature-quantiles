@@ -21,7 +21,7 @@ QUICKDRAW_CATEGORIES = ("moustache", "sun", "binoculars", "stop sign", "paint ca
 
 # font outlines, fixed before any font curve was run through a method: from google/fonts at
 # this commit, the FONT_FAMILIES families under ofl/ with the smallest
-# sha256("realbench-v1:fonts:" + family directory); one file per family; these characters
+# sha256("realbench-v1:font-sample:" + family directory); one file per family; these characters
 FONTS_COMMIT = "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9"
 FONT_FAMILIES = 200
 FONT_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"

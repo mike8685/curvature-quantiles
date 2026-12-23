@@ -5,6 +5,7 @@
 Uses git against github.com/google/fonts at the commit pinned in realbench/config.py and
 writes the list of chosen files to data/fonts_selection.txt.
 """
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,7 @@ from realbench.datasets import data_root, font_rank  # noqa: E402
 
 
 def main():
+    shutil.rmtree(data_root() / "fonts", ignore_errors=True)      # never mix two selections
     with tempfile.TemporaryDirectory() as tmp:
         git = lambda *a: subprocess.run(["git", "-C", tmp, *a], check=True, capture_output=True).stdout
         git("init", "-q")

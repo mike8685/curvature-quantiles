@@ -195,9 +195,12 @@ def check_splits(log):
         ids = st["_cluster_ids"]
         overlap = ids["dev"] & ids["test"]
         ok &= not overlap
+        if ds in C.CONFIRMATORY_DATASETS and not (ids["dev"] and ids["test"]):
+            ok = False
+            msgs.append(f"{ds}: EMPTY SPLIT")
         msgs.append(f"{ds}: dev {st['eligible']['dev']} curves / {st['clusters']['dev']} clusters, "
                     f"test {st['eligible']['test']} / {st['clusters']['test']}")
-    log(ok, "no cluster in both dev and test (test geometry parsed for counts only); " + "; ".join(msgs))
+    log(ok, "no cluster in both dev and test, no empty split (test geometry parsed for counts only); " + "; ".join(msgs))
     return ok
 
 
