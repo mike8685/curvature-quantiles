@@ -2,6 +2,53 @@
 
 Protocol 1.2. Primary metric: directed Hausdorff error. GMR < 1 means the first method has lower error. Per-test alpha (Bonferroni over 22 planned tests) = 0.00227; better/worse decisions use the Bonferroni-level CI, equivalence uses the 1 - 2 alpha CI within [1/1.05, 1.05]. Errors below 1e-09 x diameter count as exact fits and tie.
 
+## fonts (confirmatory)
+
+Runs: run-20261223T144851Z: REPORTED run, started 2026-12-23T14:48:51+00:00
+
+400 curves; eligible dev/test = {'dev': 4762, 'test': 12736}; clusters dev/test = {'dev': 58, 'test': 129}; too short 0, duplicates 13026; loader skips {'fonts character not in font': 342, 'fonts empty contour': 18}; tuned c = {'cq': 0, 'rdp': 0, 'vw': 0}
+
+| test | comparison | GMR | 95% CI | Bonferroni CI | p | win / loss | clusters / curves | exact fits both / A only / B only | Holm p | decision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| H1 | cq vs rdp (c0) | 2.069 | [1.576, 2.790] | [1.408, 3.460] | 0.00022 | 40% / 56% | 115 / 400 (5 tied) | 273 / 0 / 100 | 0.0022 | CQ worse |
+| H2 | cq vs vw (c0) | 1.629 | [1.230, 2.220] | [1.088, 2.740] | 0.47 | 57% / 38% | 115 / 400 (5 tied) | 273 / 0 / 100 | 1 | inconclusive |
+| H3 | cq vs rdp (tuned) | 2.069 | [1.576, 2.790] | [1.408, 3.460] | 0.00022 | 40% / 56% | 115 / 400 (5 tied) | 273 / 0 / 100 | 0.0022 | CQ worse |
+| H4 | cq vs rdp (c0, in regime) | 2.268 | [1.676, 3.173] | [1.464, 3.893] | 0.0004 | 43% / 52% | 114 / 393 (6 tied) | 248 / 0 / 96 | 0.0032 | CQ worse |
+
+Secondary metrics (same comparisons):
+
+| comparison | GMR | 95% CI | Bonferroni CI | p | win / loss | clusters / curves | exact fits both / A only / B only |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| H1/rmse | 2.053 | [1.651, 2.601] | [1.499, 3.041] | 1.9e-09 | 29% / 67% | 115 / 400 (5 tied) | 276 / 0 / 97 |
+| H1/shortcut | 2.074 | [1.580, 2.797] | [1.411, 3.465] | 0.00019 | 39% / 57% | 115 / 400 (5 tied) | 273 / 0 / 100 |
+| H2/rmse | 2.114 | [1.691, 2.687] | [1.525, 3.151] | 1.2e-09 | 31% / 64% | 115 / 400 (5 tied) | 276 / 0 / 97 |
+| H2/shortcut | 1.629 | [1.230, 2.220] | [1.087, 2.739] | 0.47 | 57% / 38% | 115 / 400 (5 tied) | 273 / 0 / 100 |
+| H3/rmse | 2.053 | [1.651, 2.601] | [1.499, 3.041] | 1.9e-09 | 29% / 67% | 115 / 400 (5 tied) | 276 / 0 / 97 |
+| H3/shortcut | 2.074 | [1.580, 2.797] | [1.411, 3.465] | 0.00019 | 39% / 57% | 115 / 400 (5 tied) | 273 / 0 / 100 |
+| H1/out of regime | 1.430 | [1.174, 1.813] | [1.081, 2.132] | 0.00053 | 28% / 60% | 88 / 184 (10 tied) | 25 / 0 / 4 |
+
+Ablations and baselines vs RDP (c = 0):
+
+| comparison | GMR | 95% CI | Bonferroni CI | p | win / loss | clusters / curves | exact fits both / A only / B only |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| vw | 1.270 | [1.219, 1.326] | [1.195, 1.363] | 2.5e-19 | 2% / 92% | 115 / 400 (7 tied) | 373 / 0 / 0 |
+| uniform | 307.332 | [143.990, 684.447] | [95.004, 1063.383] | 1.3e-20 | 1% / 99% | 115 / 400 (0 tied) | 0 / 0 / 373 |
+| cq_unpinned | 28.371 | [16.022, 52.014] | [11.846, 73.212] | 5e-20 | 5% / 95% | 115 / 400 (0 tied) | 0 / 0 / 373 |
+| cq_snapped | 1.693 | [1.399, 2.078] | [1.286, 2.376] | 4.6e-05 | 37% / 58% | 115 / 400 (5 tied) | 321 / 0 / 52 |
+| cq_p1 | 42.031 | [23.577, 77.495] | [17.423, 108.128] | 1.4e-20 | 1% / 99% | 115 / 400 (0 tied) | 0 / 0 / 373 |
+
+GMR by actual budget fraction K/N (clusters): H1: <=3% 1.330 (115), 3-7% 1.468 (115), 7-15% 2.124 (115), >15% 4.421 (115); H2: <=3% 1.012 (115), 3-7% 1.152 (115), 7-15% 1.700 (115), >15% 3.552 (115); H3: <=3% 1.330 (115), 3-7% 1.468 (115), 7-15% 2.124 (115), >15% 4.421 (115)
+
+Spearman correlation of H1 per-curve log ratio with curve properties (positive = CQ relatively worse as the property grows): N +0.17, turning +0.27, straight +0.04, kn +0.01
+
+Failure rates (fallback to uniform): none
+
+Mean point shortfall below K: {'cq_snapped@c0': 23.87875}
+
+Share of cq runs (c = 0) where corner pinning switched off (no corner, or more than K-2): 16.1%
+
+Median runtime ms (Python, indicative): cq@c0 1.02, cq_p1@c0 0.52, cq_snapped@c0 1.13, cq_unpinned@c0 0.65, rdp@c0 1.59, uniform@c0 0.21, vw@c0 12.37
+
 ## geolife (confirmatory)
 
 Runs: run-20261223T143411Z: REPORTED run, started 2026-12-23T14:34:11+00:00
@@ -226,4 +273,4 @@ Share of cq runs (c = 0) where corner pinning switched off (no corner, or more t
 
 Median runtime ms (Python, indicative): cq@c0 0.41, cq@c2 0.38, cq_p1@c0 0.29, cq_snapped@c0 0.46, cq_unpinned@c0 0.37, oracle@c0 3.65, rdp@c0 0.21, uniform@c0 0.10, vw@c0 0.51
 
-Planned confirmatory datasets without a reported run: quickdraw_raw, fusion360, fonts (their tests count as p = 1 in Holm).
+Planned confirmatory datasets without a reported run: quickdraw_raw, fusion360 (their tests count as p = 1 in Holm).
