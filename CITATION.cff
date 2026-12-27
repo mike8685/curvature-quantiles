@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
-title: "curvature-quantiles: curvature quantiles, curvature-mass profiles and quantile resampling for planar curves"
+title: "Curvature Quantiles: Turning as a Distribution Along Planar Curves, with an Application to Fixed-Budget Polyline Simplification"
 type: software
 authors:
   - family-names: Wish

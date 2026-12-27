@@ -1,0 +1,20 @@
+{
+  "title": "Curvature Quantiles: Turning as a Distribution Along Planar Curves, with an Application to Fixed-Budget Polyline Simplification",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Wish, Michael J."
+    }
+  ],
+  "keywords": [
+    "total absolute curvature",
+    "quantiles",
+    "Wasserstein distance",
+    "turning function",
+    "polygonal approximation",
+    "polyline simplification"
+  ]
+}
