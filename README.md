@@ -78,7 +78,7 @@ Not supported:
 
 ## Prior work
 
-The cumulative distribution here coincides with the curvature-based canonical parameterizations of Tumpach (GSI 2023, doi:10.1007/978-3-031-38271-0_4). The |κ|^(1/2) density is classical (Fejes Tóth 1948; McClure & Vitale 1975). Placing points at equal shares of its integral is an established flattening method for curves given by a formula (Levien 2019; Levien & Uguray 2024), and CNC interpolators use the same step rule (Yeh & Hsu 2002). See the paper for the full list.
+The cumulative distribution here is not new. Cui et al. (2009, doi:10.1016/j.patrec.2008.08.013) integrate |κ| along the arc and sample at equal steps of it to match curves; Pagani & Scott (2018, doi:10.1016/j.cagd.2017.11.004) use the same integral, and its average with arc length, to place sample points, building on Hernández-Mederos & Estrada-Sarlabous (2003, doi:10.1016/S0167-8396(03)00079-7). Tumpach (GSI 2023, doi:10.1007/978-3-031-38271-0_4) gives the normalized form used here. The |κ|^(1/2) density is classical (Fejes Tóth 1948; McClure & Vitale 1975). Placing points at equal shares of its integral is an established flattening method for curves given by a formula (Levien 2019; Levien & Uguray 2024), and CNC interpolators use the same step rule (Yeh & Hsu 2002). See the paper for the full list.
 
 ## Cite
 
